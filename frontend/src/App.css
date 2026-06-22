@@ -1,0 +1,138 @@
+/* === ОРИГИНАЛЬНЫЕ СТИЛИ APP (НЕ ТРОГАЕМ) === */
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================== */
+/* === ИСПРАВЛЕНИЕ СЕТКИ КАЛЕНДАРЯ (TIMELINE) === */
+/* ========================================== */
+
+/* Контейнер всего календаря с прокруткой */
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto; /* Горизонтальная прокрутка, если дней много */
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* Шапка с датами */
+.timeline-header {
+  display: flex;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f9fafb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Ячейка даты (заголовок) - ФИКСИРОВАННАЯ ШИРИНА */
+.timeline-day-header {
+  min-width: 80px !important;
+  width: 80px !important;
+  max-width: 80px !important;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5e6c84;
+  border-right: 1px solid #e0e0e0;
+  box-sizing: border-box;
+  flex-shrink: 0; /* Запрещаем сжатие */
+}
+
+/* Строка задачи */
+.timeline-row {
+  display: flex;
+  height: 50px; /* Высота строки задачи */
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+}
+
+/* Ячейка сетки внутри строки задачи - ТОЧНО ТАКАЯ ЖЕ ШИРИНА КАК У ЗАГОЛОВКА */
+.timeline-cell {
+  min-width: 80px !important;
+  width: 80px !important;
+  max-width: 80px !important;
+  height: 100%;
+  border-right: 1px solid #f0f0f0;
+  position: relative; /* Для позиционирования полосы задачи */
+  box-sizing: border-box;
+  flex-shrink: 0; /* Запрещаем сжатие */
+}
+
+/* Полоса задачи (бар) */
+.task-bar {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 4px;
+  right: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Первая колонка с названиями задач (если есть) */
+.timeline-task-name {
+  min-width: 250px;
+  width: 250px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #172b4d;
+  border-right: 1px solid #e0e0e0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
